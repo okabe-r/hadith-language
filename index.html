@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منظومة لغة المحدث</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* styles.css content starts here */
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Amiri', serif;
+            font-size: 20px;
+            background-color: #f5f6fa;
+            color: #2c3e50;
+            line-height: 1.6;
+            direction: rtl;
+        }
+
+
+        .section-separator {
+            margin: 20px 0;
+            padding: 10px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+        }
+
+
+        #poem, #random-verse {
+            max-height: 70vh; /* or whatever height you prefer */
+            overflow-y: auto;
+            scroll-behavior: smooth;
+            padding: 20px;
+        }
+
+        .verse {
+            margin: 10px 0;
+            line-height: 1.6;
+        }
+
+
+        /* Container styles */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Header styles */
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            font-size: 2rem;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin: 15px 0;
+            color: #2c3e50;
+        }
+
+        /* Button styles */
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-height: 70vh;
+            overflow-y: auto;
+            padding: 10px;
+        }
+
+        .menu-button {
+            font-family: 'Amiri', serif;
+            font-size: 1.7rem;
+            padding: 12px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+            width: 100%;
+            white-space: normal;
+            height: auto;
+            line-height: 1.4;
+        }
+
+        .menu-button:hover {
+            background-color: #2980b9;
+        }
+
+        .action-button {
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            padding: 12px 25px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px 0;
+        }
+
+        .action-button:disabled {
+            background-color: #95a5a6;
+            cursor: not-allowed;
+        }
+
+        .purple-button {
+            background-color: #8e44ad !important;
+        }
+
+        .purple-button:hover {
+            background-color: #762d93 !important;
+        }
+
+        /* Verse styles */
+        .verse {
+            font-size: 2rem;
+            margin: 15px 0;
+            text-align: center;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            line-height: 1.8;
+        }
+
+        /* Progress indicator */
+        .progress {
+            text-align: center;
+            margin: 10px 0;
+            font-size: 0.9rem;
+            color: #666;
+            padding: 5px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+        }
+
+        /* Utility classes */
+        .hidden {
+            display: none !important;
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Mobile styles */
+        @media screen and (max-width: 480px) {
+            body {
+                font-size: 14px;
+            }
+
+            .container {
+                width: 95%;
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 1.6rem;
+            }
+
+            .verse {
+                font-size: 1.2rem;
+                margin: 10px 0;
+                padding: 8px;
+            }
+
+            .section-title {
+                font-size: 1.4rem;
+                margin: 10px 0;
+            }
+
+            .menu-button {
+                font-size: 1rem;
+                padding: 10px;
+            }
+
+            .action-button {
+                font-size: 1rem;
+                padding: 10px 20px;
+            }
+
+            .progress {
+                font-size: 0.8rem;
+            }
+
+            .button-container {
+                gap: 8px;
+            }
+        }
+
+        /* Tablet styles */
+        @media screen and (min-width: 481px) and (max-width: 768px) {
+            body {
+                font-size: 15px;
+            }
+
+            .verse {
+                font-size: 1.3rem;
+                margin: 12px 0;
+            }
+
+            .section-title {
+                font-size: 1.6rem;
+                margin: 12px 0;
+            }
+
+            .menu-button {
+                font-size: 1.1rem;
+                padding: 11px;
+            }
+
+            .action-button {
+                font-size: 1.1rem;
+                padding: 11px 22px;
+            }
+        }
+
+        /* Touch device optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .menu-button,
+            .action-button {
+                min-height: 44px;
+            }
+
+            .button-group {
+                max-height: 65vh;
+            }
+        }
+
+        /* Landscape orientation adjustments */
+        @media screen and (max-height: 480px) and (orientation: landscape) {
+            .button-group {
+                max-height: 60vh;
+            }
+
+            .verse {
+                font-size: 1.1rem;
+                margin: 8px 0;
+            }
+
+            .container {
+                padding: 8px;
+            }
+        }
+
+        /* Reduced motion preference */
+        @media screen and (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            .action-button,
+            .menu-button {
+                transition: none;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            .button-group,
+            .action-button {
+                display: none;
+            }
+
+            .container {
+                width: 100%;
+                box-shadow: none;
+            }
+
+            .verse {
+                page-break-inside: avoid;
+            }
+        }
+        /* styles.css content ends here */
+    </style>
+</head>
+<body>
+    <!-- Initial Main Menu Screen -->
+    <div id="initial-main-menu" class="container">
+        <h1>من أين تريد أن تبدأ؟</h1>
+        <div class="button-group">
+            <button class="menu-button" onclick="showMainMenu()">حسب الأبواب</button>
+            <button class="menu-button" onclick="showRandomQuestion()">سؤال عشوائي</button>
+        </div>
+    </div>
+
+    <!-- Main Menu Screen -->
+    <div id="main-menu" class="container hidden">
+        <h1>اختر الباب</h1>
+        <div class="button-group">
+            <button class="menu-button" onclick="startSection('مقدمة الناظم')">مقدمة الناظم</button>
+            <button class="menu-button" onclick="startSection('مُقدِّمَةٌ')">مُقدِّمَةٌ</button>
+            <button class="menu-button" onclick="startSection('مَبَادِئُ عِلْمِ الْحَدِيثِ')">مَبَادِئُ عِلْمِ الْحَدِيثِ</button>
+            <button class="menu-button" onclick="startSection('السَّنَدُ وَأَنْوَاعُهُ')">السَّنَدُ وَأَنْوَاعُهُ</button>
+            <button class="menu-button" onclick="startSection('الْمَتْنُ وَأَنْوَاعُهُ')">الْمَتْنُ وَأَنْوَاعُهُ</button>
+            <button class="menu-button" onclick="startSection('الْمُتَوَاتِرُ وَالْأَحَادُ')">الْمُتَوَاتِرُ وَالْأَحَادُ</button>
+            <button class="menu-button" onclick="startSection('الْمَقْبُولُ وَالْمَرْدُودُ مِنَ الْأَحَادِ')">الْمَقْبُولُ وَالْمَرْدُودُ مِنَ الْأَحَادِ</button>
+            <button class="menu-button" onclick="startSection('أَقْسَامُ السَّقْطِ مِنَ الْإِسْنَادِ')">أَقْسَامُ السَّقْطِ مِنَ الْإِسْنَادِ</button>
+            <button class="menu-button" onclick="startSection('الطَّعْنُ وَأَنْوَاعُهُ')">الطَّعْنُ وَأَنْوَاعُهُ</button>
+            <button class="menu-button" onclick="startSection('الطَّعْنُ فِي الرَّاوِي')">الطَّعْنُ فِي الرَّاوِي</button>
+            <button class="menu-button" onclick="startSection('الطَّعْنُ فِي الْمَرْوِيِّ')">الطَّعْنُ فِي الْمَرْوِيِّ</button>
+            <button class="menu-button" onclick="startSection('خَاتِمَةٌ')">خَاتِمَةٌ</button>
+        </div>
+    </div>
+
+    <!-- Poem Screen -->
+    <div id="poem-screen" class="container hidden">
+        <div class="header">
+            <button class="action-button" onclick="goBack()">العودة للقائمة</button>
+            <h2 id="section-title" class="section-title"></h2>
+        </div>
+        
+        <div id="progress" class="progress"></div>
+        
+        <div id="poem"></div>
+        
+        <div class="button-container">
+            <button id="next-verse-btn" class="action-button" onclick="showNextVerse()">أظهر البيت التالي</button>
+            <button id="repeat-section-btn" class="action-button purple-button hidden" onclick="repeatSection()">أعد هذا الباب</button>
+        </div>
+    </div>
+
+    <!-- Random Verse Screen -->
+    <div id="random-verse-screen" class="container hidden">
+        <div class="header">
+            <button class="action-button" onclick="goBack()">العودة للقائمة</button>
+            <h2 id="random-section-title" class="section-title"></h2>
+        </div>
+
+        <div id="random-verse"></div>
+
+        <div class="button-container">
+            <button id="next-random-verse-btn" class="action-button" onclick="showNextRandomVerse()">أظهر البيت التالي</button>
+            <button id="another-random-question-btn" class="action-button" onclick="showRandomQuestion()">سؤال آخر</button>
+        </div>
+    </div>
+
+    <script>
+        // script.js content starts here
+        const poemSections = {
+            'مقدمة الناظم': [
+                "١- يَقُولُ طَارِقٌ أَبُو مُعَاذِ ✾ لِلَّهِ حَمْدِي، وَبِهِ مَعَاذِي",
+                "٢- مُصَلِّيًا عَلَى النَّبِيِّ الْمُخْتَارِ ✾ وَآلِهِ وَصَحْبِهِ الْأَخْيَارِ",
+                "٣- وَبَعْدُ: إِنَّ هَذِهِ مَنْظُومَةُ ✾ أَبْيَاتُهَا وَاضِحةٌ مَفْهُومَةٌ",
+                "٤- قَصَدْتُ مِنْ نَظْمِي لَهَا تَبْيِينَا ✾ مَعْنَى أَصْطِلَاحَاتِ الْمُحَدِّثِينَا",
+                "٥- فَأَسْأَلُ الرَّحْمَنَ أَنْ يَجْعَلَهَا ✾ خَالِصَةً لَهُ، وَأَنْ يَقْبَلَهَا"
+            ],
+            'مُقدِّمَةٌ': [
+                "٦- اعْلَمْ بِأَنَّ اللَّفْظَ قَدْ يُسْتَعْمَلُ ✾ فِي غَيْرِ مَا عِلْمٍ، فَلَا يُسْتَشْكَلُ",
+                "٧- فَكُلُّ عِلْمٍ وَلَهُ اصْطِلَاحُهُ ✾ مَعْنَاهُ عِنْدَ أَهْلِهِ، وَشَرْحُهُ",
+                "٨- يُدْرَى بِالْاِسْتِقْرَاءِ، أَوْ بِنَصِّ ✾ صَاحِبِهِ أَوْ عَالِمٍ مُخْتَصِّ",
+                "٩- وَرُبَّمَا تَعَدَّدَتْ مَعَانِي ✾ الإِصْطِلَاحِ عِنْدَ أَهْلِ الشَّانِ"
+            ],
+            'مَبَادِئُ عِلْمِ الْحَدِيثِ': [
+                "١٠- «عِلْمُ الحَدِيثِ»: هُوَ - عِنْدَ الْأَهْلِ - ✾ «عِلْمُ الرِّوَايَةِ» وَ«عِلْمُ النَّقْلِ»",
+                "١١- الْعِلْمُ بِالْقَوَاعِدِ الْمُعَرِّفَة ✾ بِالْمَتْنِ وَالْإِسْنَادِ، حَالًا وَصِفَة»",
+                "١٢- مَنْ قَالَ: «بِالْمَرْوِيِّ وَالرَّاوِي» فَقَدْ ✾ أَجَادَ، فَـ«الْمَرْوِيُّ» مَتْنٌ وَسَنَدْ",
+                "١٣- وَذَانِكَ «الْمَوْضُوعُ»، وَ«الْمَقْصُودُ»: ✾ أَنْ يُعْرَفَ الْمَقْبُولُ وَالْمَرْدُودُ",
+                "١٤- «وَاضِعُهُ»: هُمْ عُلَمَا الرِّوَايَةِ ✾ وَ«حُكْمُهُ»: فَرْضٌ عَلَى الْكِفَايَةِ",
+                "١٥- وَهُوَ بِالنِّسْبَةِ لِلْفُنُونِ ✾ كَنِسْبَةِ الْحَدَقِ لِلْعُيُونِ"
+            ],
+            'السَّنَدُ وَأَنْوَاعُهُ': [
+                "١٦- وَالسَّنَدُ: الْإِخْبَارُ عَنْ طَرِيقِ ✾ مَتْنٍ، كَـ «الاسْنَادِ» وَكَـ «الطَّرِيقِ»",
+                "١٧- وَبَعْضُهَا - عِنْدَهُمُ - مُسَلْسَلَهُ ✾ وَبَعْضُهَا: عَالِيَةٌ أَوْ نَازِلَهُ",
+                "١٨- أَمَّا «الْمُسَلْسَلُ»: فَمَا تَوَارَدَا ✾ فِيهِ الرُّوَاةُ وَاحِدًا فَوَاحِدَا",
+                "١٩- في صِفَةٍ أَوْ حَالَةٍ قَوْلِيَّةِ ✾ لَهُمْ أَوِ الْإِسْنَادِ، أَوْ فِعْلِيَّةِ",
+                "٢٠- ثُمَّ «الْعُلُوُّ»: فَعُلُوُّ الصِّفَةِ ✾ قِسْمَانِ، وَالْعُلُوُّ بِالْمَسَافَةِ",
+                "٢١- ثَلَاثَةُ الْأَقْسَامِ، فَهْيَ خَمْسَةُ ✾ ثُمَّ النُّزُولُ، وَيَكُونُ عَكْسَهُ",
+                "٢٢- فَالْأَوَّلَانِ: قِدَمُ الْوَفَاةِ ✾ وَقِدَمُ السَّمَاعِ لِلرُّوَاةِ",
+                "٢٣- وَالْقُرْبُ: لِلنَّبِيِّ، أَوْ إِمَامٍ ✾ أَوْ نِسْبَةً لِكُتُبِ الْأَعْلَامِ"
+            ],
+            'الْمَتْنُ وَأَنْوَاعُهُ': [
+                "٢٤- وَالْمَتْنُ: مَا انْتَهَى إِلَيْهِ السَّنَدُ ✾ مِنَ الْكَلَامِ، جُمْلَةٌ أَوْ عَدَدُ",
+                "٢٥- فَمَا أُضِيفَ لِلنَّبِيِّ «الْمَرْفُوعُ» ✾ وَالصَّاحِبِ «الْمَوْقُوفُ» وَ«الْمَقْطُوعُ»",
+                "٢٦- لِلتَّابِعِي، ضَعِيفًا أَوْ صَحِيحَا ✾ قَوْلًا وَفِعْلًا، حُكْمًا أَوْ تَصْرِيحَا",
+                "٢٧- وَخَصَّصُوا «الْحَدِيثَ» بِالْمَرْفُوعِ ✾ وقيل: بَلْ يُطْلَقُ لِلْجَمِيعِ",
+                "٢٨- فَهُوَ عَلَى هَذَا مُرَادِفُ «الْخَبَرْ» ✾ وَشَهَّرُوا شُمُولَ هَذَيْنِ «الْأَثَرْ»",
+                "٢٩- وَ«سُنَّةٌ»: مَدْلُولُهُ، وَجَازَا ✾ إِطْلَاقُهَا لِلَفْظِهِ مَجَازَا",
+                "٣٠- وما أَضَافَهُ النَّبِيُّ لِلَّهِ ✾ دُونَ الْقُرْآنِ -: «الْقُدُسِيُّ الْإِلَهِي»",
+                "٣١- وَ«الْمُسْنَدُ»: الْمَرْفُوعُ ذَا اتِّصَالِ ✾ وَقِيلَ: الأَوَّلُ، وَقِيلَ: التَّالِي",
+                "٣٢- مَا عَنْ بَنِي إِسْرَائِيلَ جَاءَ - : «إِسْرَا ✾ ئِيلِيَّةٌ»، مُصَرَّحًا أَوْ غَيْرَا"
+            ],
+            'الْمُتَوَاتِرُ وَالْأَحَادُ': [
+                "٣٣- وَالخَبَرُ - اعْلَمْ - مِنْهُ مَا تَوَاتَرَا ✾ وَمِنْهُ أَحَادٌ إِلَيْنَا أُثِرَا",
+                "٣٤- فَمَا رَوَاهُ عَدَدٌ جَمٌّ يَجِبْ ✾ إِحَالَةُ اجْتِمَاعِهِمْ عَلَى الْكَذِبْ",
+                "٣٥- فَـ«الْمُتَوَاتِرُ»، وَمِنْهُ لَفْظِي ✾ وَمَعْنَوِي، وَهُوَ يُفِيدُ الْقَطْعِي",
+                "٣٦- وَخَبَرُ «الْأَحَادِ»: مَا قَدْ قَصُرَا ✾ عَنِ التَّوَاتُرِ، وَلَوْ قَدْ كَثُرَا",
+                "٣٧- رُوَاتُهُ. جُلُّ الْحَدِيثِ مِنْهَا ✾ وَهْيَ عَلَى مَرَاتِبٍ، فَخُذْهَا",
+                "٣٨- فَالْخَبَرُ «الْمَشْهُورُ»: مَا يَنْقُلُهُ ✾ جَمَاعَةٌ. وَ«الْمُسْتَفِيضُ»: مِثْلُهُ",
+                "٣٩- وَالخَبَرُ «الْعَزِيزُ»: رَاوِيَانِ ✾ وقيل: أَوْ ثَلَاثَةٌ -: قَوْلَانِ",
+                "٤٠- وَالْخَبِرُ «الْغَرِيبُ»: مَا يَنْفَرِدُ ✾ بِنَقْلِهِ مِنَ الرُّوَاةِ وَاحِدُ",
+                "٤١- وَهُوَ الحَدِيثُ «الْفَرْدُ» وَ(الفَائِدَةُ) ✾ وَالْكُلُّ قَدْ تَجْمَعُهُ وَاحِدَةُ",
+                "٤٢- وَ(الْخَبَرُ الْمَقْبُولُ وَالْمَرْدُودُ) ✾ فِيهَا، وَكُلٌّ فَلَهُ قُيُودُ"
+            ],
+            'الْمَقْبُولُ وَالْمَرْدُودُ مِنَ الْأَحَادِ': [
+                "٤٣- وَالْخَبَرُ الْمَقْبُولُ: مَا تَرَجَّحْ ✾ صِدْقُهُ، وَ«الْمَرْدُودُ»: لَمْ يُرَجَّحْ",
+                "٤٤- وَيَقْبَلُونَ خَبَرَ الْأَحَادِ ✾ لِكَوْنِهِ مُتَّصِلَ الْإِسْنَادِ",
+                "٤٥- بِنَقْلِ عَدْلٍ ضَابِطٍ، عَنْ مِثْلِهِ ✾ يَسْلَمُ مِنْ شُذُوذِهِ وَعِلَلِهْ",
+                "٤٦- وَهُوَ «الصَّحِيحُ»، وَبِهِ قَدْ يُعْنَى ✾ مَا قَدْ يَصِحُّ نِسْبَةً أَوْ مَعْنَى",
+                "٤٧- وَلَيْسَ كُلُّ مَا يَصِحُّ مَعْنَى ✾ عِنْدَهُمُ - حَتْماً - يَصِحُّ مَبْنَى",
+                "٤٨- وَقِيلَ: مَا يَخِفُّ فِيهِ الضَّبْطُ ✾ فَقَطْ فَهَذَا «حَسَنٌ»، يَنْحَطُّ",
+                "٤٩- لآخِرِ الْمَقْبُولِ، لَكِنْ يَرْتَقِي ✾ إِلَى الصَّحِيحِ بِانْضِمَامِ الطُّرُقِ",
+                "٥٠- وَقِيلَ: مَا اعْتَرَاهُ ضَعْفٌ هَيِّنٌ ✾ فَبِانْضِمَامِ مِثْلِهِ يُحَسَّنُ",
+                "٥١- واختَلَفُوا، وَلَمْ يُحَقِّقُوهُ ✾ وَالْمُتَقَدِّمُونَ أَطْلَقُوهُ",
+                "٥٢- على الصَّحِيحِ، وَعَلَى الْغَرَائِبِ ✾ وَالْمُنْكَرَاتِ، وَعَلَى الْعَجَائِبِ",
+                "٥٣- مِنْ ثَمَّ لَا يُسْتَشْكَلُ الْجَمْعُ الَّذِي ✾ قَدْ وَجَدُوهُ فِي كَلَامِ التِّرْمِذِي",
+                "٥٤- وَغَيْرِهِ، مِنْ جَمْعِهِ بَيْنَ الْحَسَنِ ✾ وَغَيْرِهِ مِمَّا عَلَا أَوْ قَدْ وَهَنْ",
+                "٥٥- وَقَوْلُهُمْ: «هَذَا لَهُ أَصْلٌ»، لَا ✾ يَسْتَلْزِمَنَّ صِحَّةً أَوْ وَصْلَا",
+                "٥٦- وَقَوْلُهُمْ: «هَذَا أَصَحُّ شَيْءٍ ✾ أَوْ سَنَدٍ - فِي الْبَابِ»: لَيْسَ يَعْنِي",
+                "٥٧- صِحَّتَهُ. وَلِلْقَبُولِ يُطْلَقُ: ✾ «مَحْفُوظٌ»، أَوْ «مَعْرُوفٌ»، أَوْ «مُتَّفَقٌ",
+                "٥٨- عَلَيْهِ»، أَوْ «مُثْبَتٌ»، أَوْ «قَوِيٌّ» ✾ أَوْ «حُجَّةٌ»، أَوْ «جَيِّدٌ»، أَوْ «مُسْتَوِي»",
+                "٥٩- أَوْ «مُسْتَقِيمٌ»، أَوْ «عَلَى شَرْطِهِمَا» ✾ أَوْ «ثَابِتٌ»، أَوْ «صَالِحٌ»، وَإِنَّمَا",
+                "٦٠- شَرْطُهُمَا: شَرْطُ الصَّحِيحِ الْمُتَّفَقِ ✾ عَلَيْهِ عِنْدَ الْعُلَمَا، وَقَدْ سَبَقْ",
+                "٦١- فَمَنْ أَرَادَ مَا عَلَى شَرْطِهِمَا ✾ يَأْتِ بِمَا إِسْنَادُهُ لَدَيْهِمَا",
+                "٦٢- لَيْسَ مُعَلًّا، قَصَدَا الْإِخْرَاجَا ✾ بِصُورَةِ الْجَمْعِ لَهُ، احْتِجَاجًا",
+                "٦٣- وَكُلُّ مَا عَنْ صِفَةِ الْمَقْبُولِ قَدْ ✾ انْحَطَّ فَهْوَ الْخَبَرُ الَّذِي يُرَدُّ",
+                "٦٤- فَيُوجِبُونَ الرَّدَّ لِلْأَحَادِ ✾ لِطَعْنِ أَوْ سَقْطٍ مِنَ الْإِسْنَادِ"
+            ],
+            'أَقْسَامُ السَّقْطِ مِنَ الْإِسْنَادِ': [
+                "٦٥- وَالسَّقْطُ فِي الْإِسْنَادِ: فِي ابْتِدَائِهِ ✾ أَوْ فِي ثَنَايَاهُ، أَوِ انْتِهَائِهِ",
+                "٦٦- فَمَا يَكُونُ السَّقْطُ مِنْ بِدَايَتِهْ ✾ «مُعَلَّقٌ»، وَلَوْ إِلَى نِهَايَتِهِ",
+                "٦٧- وَالْخَبَرُ «الْمُرْسَلُ»: مَا قَدْ رَفَعَهُ ✾ التَّابِعِيُّ، مَعْ كَوْنِهِ مَا سَمِعَهُ",
+                "٦٨- وَالسَّنَدُ «الْمُنْقَطِعُ»: الَّذِي سَقَطْ ✾ قَبْلَ الصَّحَابِيِّ مِنْهُ وَاحِدٌ فَقَطْ",
+                "٦٩- وَ«الْمُعْضَلُ»: اثْنَانِ عَلَى التَّوَالِي ✾ وَالْكُلُّ قَدْ يَدْخُلُ فِي الْإِرْسَالِ",
+                "٧٠- وَمَا مِنَ السَّقْطِ خَلَا، وَلَوْ أُعِلْ: ✾ «مَوْصُولٌ» أَوْ «مُتَّصِلٌ» أَوْ «مُؤْتَصِلْ»",
+                "٧١- وَنَوَّعُوا «التَّدْلِيسَ» أَنْوَاعًا هِيَا ✾ «تَدْلِيسُ الاسْنَادِ»: وَذَا أَنْ يَرْوِيَا",
+                "٧٢- عَمَّنْ لَقِي بِصِيغَةٍ مُحْتَمَلَهْ ✾ مَا عَنْ سِوَاهُ، عَنْهُ قَدْ تَحَمَّلَهْ",
+                "٧٣- وإِنْ يَكُنْ مُعَاصِرًا لَمْ يُعْرَفِ ✾ بِلُقْيَةِ الشَّيْخِ -: فَـ«مُرْسَلٌ خَفِي»",
+                "٧٤- وَشَرُّهُ «التَّجْوِيدُ» وَهُوَ «التَّسْوِيَةُ» ✾ - وَلَيْسَ يَخْتَصُّ بِهِ -: أَنْ يَرْوِيَهْ",
+                "٧٥- مِنْ بَعْدِ أَنْ يُسْقِطَ شَيْخًا عَالِيَا ✾ مِنْ بَيْنِ شَيْخَيْنِ، فَإِنْ تَلَاقَيَا",
+                "٧٦- يَضُرُّ حَيْثُ يُوهِمُ اتِّصَالَهُ ✾ بينهما، وجَرَّحُوا فَاعِلَهُ",
+                "٧٧- وذَلِكَ «السَّارِقُ»، أَوْ مَنْ يَدَّعِي ✾ لِنَفْسِهِ سَمَاعَ مَا لَمْ يَسْمَعِ",
+                "٧٨- «تَدْلِيسُ أَسْمَاءِ الشُّيُوخِ»: يَصِفُ ✾ شَيْخَهُ بِالَّذِي بِهِ لَا يُعْرَفُ",
+                "٧٩- وَمِنْهُ: أَنْ يُسَمِّيَ الشَّيْخَ بِمَا ✾ يُعْرَفُ غَيْرُهُ بِهِ؛ لِيُوهِمَا"
+            ],
+            'الطَّعْنُ وَأَنْوَاعُهُ': [
+                "٨٠- وَ«الطَّعْنُ»: فِي الرَّاوِي أَوِ الْمَرْوِي، وَذَا ✾ يَقْدَحُ حَيْثُ جَاءَ، أَوْ لَا، وَإِذَا",
+                "٨١- قَدَحَ قَدْ يَخُصُّهُ، وَرُبَّمَا ✾ جَاوَزَ لِلْآخَرِ حَيْثُ اسْتَلْزَمَا"
+            ],
+            'الطَّعْنُ فِي الرَّاوِي': [
+                "٨٢- وَ«الطَّعْنُ فِي الرَّاوِي»، فَفِي الْعَدَالَةِ ✾ وَالضَّبْطِ مِنْ عَشَرَةٍ فِي الْجُمْلَةِ",
+                "٨٣- وَ«الْعَدْلُ»: مَنْ يَجْتَنِبُ الْكَبَائِرَا ✾ وَيَتَّقِي - فِي الْغَالِبِ - الصَّغَائِرَا",
+                "٨٤- «ضَبْطُ الصُّدُورِ»: حِفْظُ مَا قَدْ حَمَلَهْ ✾ مَعَ التَّثَبُّتِ، إِلَى أَنْ يَنْقُلَهُ",
+                "٨٥- «ضَبْطُ الْكِتَابِ»: صَوْنُهُ مُذْ سَمِعَا ✾ فِيهِ مُصَحَّحًا، إِلَى أَنْ يُسْمِعَا",
+                "٨٦- وَكُلُّ ذَا مُعْتَبَرٌ فِي النَّاقِلِ ✾ لِلْجَرْحِ وَالتَّعْدِيلِ، بَلْ فِي الْقَائِلِ",
+                "٨٧- وَيُعْرَفُ «الضَّابِطُ» بِالْمُوَافَقَهْ ✾ لِلضَّابِطِينَ - غَالِبًا - أَهْلِ الثِّقَة",
+                "٨٨- وَكُلُّ عَدْلٍ ضَابِطٍ فَهْوَ «ثِقَةْ» ✾ وَبَعْضُهُمْ لِلْعَدْلِ - حَسْبُ - أَطْلَقَهْ",
+                "٨٩- وَأَرْفَعُ الْأَلْفَاظِ فِي التَّعْدِيلِ ✾ مَا جَاءَ فِيهِ أَفْعَلُ التَّفْضِيلِ",
+                "٩٠- كَـ«أَوْثَقِ النَّاسِ» وَمَا أَشْبَهَهَا ✾ أَوْ نَحْوَهُ، نَحْوَ «إِلَيْهِ الْمُنْتَهَى»",
+                "٩١- يَلِيهِ: مَا التَّوْثِيقُ فِيهِ أُكِّدَا ✾ بِصِفَةٍ وَاحِدَةٍ، فَصَاعِدًا",
+                "٩٢- آخِرُهَا: مُشْعِرُنَا بِقُرْبِهِ ✾ مِنْ أَسْهَلِ الْجَرْحِ، كَـ«يُعْتَبَرْ بِهِ»",
+                "٩٣- وَهَذِهِ: كَـ«لَيْسَ بِالْقَوِيِّ» ✾ «بِعُمْدَةٍ» «بِذَاكَ» «بِالْمَرْضِيِّ»",
+                "٩٤- وَأَسْوَأُ التَّجْرِيحِ: مَا قَدْ وُصِفَا ✾ بِـ«كَذِبٍ» وَ«الْوَضْعِ» كيفَ صُرِّفَا",
+                "٩٥- وبَيْنَهَا مَرَاتِبٌ، أَلْفَاظُهَا ✾ كَثِيرَةٌ، لَيْسَ لَهَا مِنْ مُنْتَهَى",
+                "٩٦- مَنْ لَقِيَ الرَّسُولَ مُؤْمِنًا بِهِ ✾ وَمَاتَ مُؤْمِنًا -: فَذَا مِنْ «صَحْبِهِ»",
+                "٩٧- وكُلُّهُمْ عَدْلٌ بِلَا ارْتِيَابِ ✾ وَ«التَّابِعِيُّ»: مَنْ لَقِيَ الصَّحَابِي",
+                "٩٨- وَمِنْهُمُ «الْمُخَضْرَمُونَ»: عَاصَرَهُ ✾ - أي: النَّبِيَّ -، مُؤْمِنًا، وَلَمْ يَرَهْ",
+                "٩٩- وبِـ«أَمِيرِ الْمُؤْمِنِينَ» نُخْبَةٌ ✾ مِنَ الْكِبَارِ لُقِّبُوا كَـ«شُعْبَة»",
+                "١٠٠- وَدُونَهُ «الْحَافِظُ»، فَـ«الْمُحَدِّثُ» ✾ وَ«الْمُسْنِدُ»: الرَّاوِي الَّذِي يُحَدِّثُ",
+                "١٠١- وَلَوْ بِلَا عِلْمٍ، وَلَيْسَ «الْحَاكِمُ» ✾ مِنْهَا، وَمَنْ أَدْخَلَهُ فَوَاهِمُ"
+            ],
+            'الطَّعْنُ فِي الْمَرْوِيِّ': [
+                "١٠٢- وَ«الطَّعْنُ فِي الْمَرْوِيِّ» بِشَيْئَيْنِ، هُمَا ✾ شُذُوذُ أَوْ عِلَّةٌ أَوْ كِلَاهُمَا",
+                "١٠٣- فَبِالتَّفَرُّدِ وَبِالْمُخَالَفَة ✾ مَعَ قَرَائِنَ، فَأَهْلُ الْمَعْرِفَة",
+                "١٠٤- يَرَوْنَ - أَيْ: مَتْنَهُ أَوْ إِسْنَادَهُ ✾ قَدِ اعْتَرَاهُ نَقْصٌ أَوْ زِيَادَهُ",
+                "١٠٥- أو قَلْبٌ، أَوْ إِدْرَاجُ، أَوْ تَحْرِيفُ ✾ لِلَّفْظِ أَوْ لِمَعْنًى، أَوْ تَصْحِيفُ",
+                "١٠٦- فَيُطْلِقُونَ: مُنْكَرًا، أَوْ بَاطِلًا ✾ أَوْ شَاذًّا، أَوْ مَوْضُوعًا، أَوْ مُعَلَّلًا",
+                "١٠٧- وَيَعْرِفُونَ كَوْنَهُ تَفَرُّدًا ✾ وَكَوْنَهُ خُولِفَ فِيمَا أَسْنَدَا",
+                "١٠٨- بِـ«الاعْتِبَارِ»، وَهُوَ: سَبْرُ مَا رَوَى ✾ بِعَرْضِهِ بِكُلِّ مَا الْبَابُ حَوَى",
+                "١٠٩- فَإِنْ يَكُنْ غَيْرُهُ يَرْوِيهِ مَعَهْ ✾ أَوْ شَيْخُهُ أَوْ فَوْقَ فَـ«الْمُتَابَعَهْ»",
+                "١١٠- وَإِنْ يَكُنْ مَتْنٌ بِمَعْنَاهُ وَرَدْ ✾ فَـ«شَاهِدٌ»، وَفَاقِدٌ ذَيْنِ «انْفَرَدْ»",
+                "١١١- وَكَثُرَ الْإِعْلَالُ بِالتَّفَرُّدِ ✾ لَدَى أَئِمَّةِ الحَدِيثِ الْعُمَدِ",
+                "١١٢- وجَاءَ ذَمُّ الْفَرْدِ عَنْ جُمْهُورِ ✾ الْعُلَمَا، وَالْمَدْحُ لِلْمَشْهُورِ",
+                "١١٣- فَقَوِّ الْإِعْلَالَ بِهِ إِنْ تَقْتَرِنْ ✾ بِهِ قَرِينَةٌ، كَأَنْ يَكُونَ مِنْ",
+                "١١٤- نَازِلٍ، أَوْ مَنْ هُمُ دُونَ أَهْلِ ✾ الحِفْظِ وَالْإِتْقَانِ، أَوْ مُقِلِّ",
+                "١١٥- أَوْ عَنْ إِمَامٍ مُكْثِرٍ، أَصْحَابُهُ ✾ قَدْ جَمَعُوا حَدِيثَهُ، أَوْ كُتْبُهُ",
+                "١١٦- مَشْهُورَةٌ، أَوْ أَنْ يَكُونَ الْخَبَرُ ✾ إِسْنَادُهُ أَوْ مَتْنُهُ مُسْتَنْكَرُ",
+                "١١٧- أَوْ جَرَتِ الْعَادَةُ بِاشْتِهَارِ ✾ مَا كَانَ مِثْلَهُ مِنَ الْأَخْبَارِ",
+                "١١٨- أَوِ اعْتَرَى الرِّوَايَةَ اخْتِلَافُ ✾ يَقْدَحُ، وَهُوَ - عِنْدَهُمْ - أَصْنَافُ",
+                "١١٩- فِي الْمَتْنِ الاخْتِلَافُ أَوْ فِي السَّنَدِ ✾ أَوْ فِيهِمَا، مِنْ وَاحِدٍ أَوْ عَدَدِ",
+                "١٢٠- تَعَدَّدَ الْمَخْرَجُ أَوْ تَوَحَّدَا ✾ - وَجُلُّ «الاِضْطِرَابِ» فِي هَذَا -، بَدَا",
+                "١٢١- تَرْجِيحٌ أَوْ لَا. وَالْمُتُونُ فَإِذَا ✾ اخْتَلَفَتْ مَعْنًى وَمَخْرَجًا -: فَذَا",
+                "١٢٢- «مُخْتَلِفُ الْحَدِيثِ»، مِنْهُ: مُطَّرَحْ ✾ لِكَوْنِهِ مُعَارِضًا لِمَا رَجَحْ",
+                "١٢٣- وَمِنْهُ: مَنْسُوخٌ، وَمِنْهُ: نَاسِخُ ✾ وَمِنْهُ: مَا أَظْهَرَ فِيهِ رَاسِخُ",
+                "١٢٤- جَمْعًا وَتَأْوِيلًا نَفَى إِشْكَالَهُ ✾ وَمِنْهُ: مَا لَمْ يَعْلَمُوا تَأْوِيلَهُ",
+                "١٢٥- وَ«مَخْرَجُ الْحَدِيثِ»، أَيْ: مَدَارُهُ ✾ وَأَصْلُهُ: الَّذِي بِهِ اعْتِبَارُهُ",
+                "١٢٦- أَمَّا «الْقَرَائِنُ»: فَلَا حَصْرَ لَهَا ✾ وَالْمُتَخَصِّصُونَ هُمْ أَدْرَى بِهَا",
+                "١٢٧- وَ«الْعِلَّةُ»: الشَّيْءُ الْخَفِيُّ الْقَادِحُ ✾ فِيمَا عَسَاهُ ظَاهِرًا يُصَحَّحُ",
+                "١٢٨- سَوَاءٌ الْقَدْحُ بِالاخْتِلَافِ أَوْ ✾ بِالانْفِرَادِ، وَجَمَاعَةٌ رَأَوْا",
+                "١٢٩- الْعِلَّةَ الْأَوْلَى، أَمَّا هَذَا ✾ فَهْوَ يُسَمَّى مُنْكَرًا أَوْ شَاذَّا",
+                "١٣٠- فَنَفْيُهُمْ لَهَا عَنِ الْحَدِيثِ، لَا ✾ يُفِيدُ تَصْحِيحًا لَهُ مِنْ هَؤُلَا",
+                "١٣١- وَ«الْقَلْبُ»: فَالتَّقْدِيمُ وَالتَّأْخِيرُ ✾ فِي الْمَتْنِ وَالْإِسْنَادِ، وَالتَّغْيِيرُ",
+                "١٣٢- وَكُلُّ إِسْنَادٍ وَمَتْنٍ يُدْمَجُ ✾ مِنْ غَيْرِهِ، بِهِ -: فَهَذَا «الْمُدْرَجُ»",
+                "١٣٣- وَمَا يُغَيَّرْ نَقْطُهُ -: «مُصَحَّفٌ» ✾ أَوْ شَكْلُهُ لَا أَحْرُفُ -: «مُحَرَّفٌ»",
+                "١٣٤- وَرُبَّ مَرْوِيٍّ رُوِيَ بِالْمَعْنَى ✾ وَقَعَ وَهْمًا، سَنَدًا أَوْ مَتْنَا",
+                "١٣٥- ثُمَّ «الزِّيَادَاتُ»: كَزَيْدِ رَجُلِ ✾ وَرَفْعِ مَوْقُوفٍ، وَوَصْلِ مُرْسَلِ",
+                "١٣٦- كَمِثْلِ زَيْدِ مَعْنًى أَوْ أَلْفَاظِ ✾ فِي الْمَتْنِ، تُقْبَلُ مِنَ الْحِفَّاظِ",
+                "١٣٧- وَ«الْمُنْكَرُ»: الَّذِي بِهِ تَفَرَّدَا ✾ مَنْ لَيْسَ يَحْتَمِلُ أَنْ يَنْفَرِدَا",
+                "١٣٨- بِمِثْلِهِ، وَقِيلَ: بَلْ مَا خَالَفَا ✾ فِيهِ ضَعِيفٌ ثِقَةً -: وَضُعِّفَا",
+                "١٣٩- وَ«الشَّاذُّ»: مِثْلُهُ، وَبَعْضُهُمْ رَأَى ✾ مَا ثِقَةٌ خَالَفَ فِيهِ الْمَلَأَ",
+                "١٤٠- وَأَطْلَقُوا: «مُطَّرَحًا»، أَوْ «مُغْفَلَهْ» ✾ «لَا أَصْلَ، لَا إِسْنَادَ، لَا مِدَادَ لَهُ»",
+                "١٤١- «مَتْرُوكًا»، أَوْ «سَاقِطًا»، أَيْ: لِلْبَاطِلَهْ ✾ وَنَحْوَهَا، حَتَّى وَلَوْ شُبِّهَ لَهُ",
+                "١٤٢- وَاسْتَعْمَلُوا: «صَحِيحٌ إِلَّا أَنَّهُ ✾ مُنْكَرٌ»، إِذْ يَسْتَنْكِرُونَ مَتْنَهُ",
+                "١٤٣- وَالْكَذِبُ الْمُخْتَلَقُ الْمَصْنُوعُ ✾ عَنْ عَمْدٍ أَوْ وَهْمًا -: هُوَ «الْمَوْضُوعُ»",
+                "١٤٤- لِكَوْنِ كَذَّابٍ بِهِ تَفَرَّدَا ✾ أَوْ كَوْنِهِ يُخَالِفُ الْقَوَاعِدَا",
+                "١٤٥- أَوْ بَايَنَ الْمَعْقُولَ، أَوْ مَنْقُولَا ✾ خَالَفَهُ، أَوْ نَاقَضَ الْأُصُولَا",
+                "١٤٦- وَلَهُمُ في نَقْدِهِ وَسَائِلُ ✾ يَضِيقُ عَنْهَا نُطْقُهُمْ، إِنْ سُئِلُوا"
+            ],
+            'خَاتِمَةٌ': [
+                "١٤٧- مَعْرِفَةُ الْمَوْلِدِ للرُّوَاةِ ✾ مِنَ الْمُهِمَّاتِ، مَعَ الْوَفَاةِ",
+                "١٤٨- وَزَمَنِ السَّمَاعِ لِلْحَدِيثِ ✾ وَزَمَنِ الرِّحْلَةِ والتَّحْدِيثِ",
+                "١٤٩- وَطُرُقِ حَمْلِهِ، وَضَبْطِ كُتْبِهْ ✾ وأَدَوَاتِ نَقْلِهِ، وَأَدَبِهْ",
+                "١٥٠- وَاعْنَ بِالاسْمَاءِ، وَبِالْأَلْقَابِ ✾ وَبِالْكُنَى أَيْضًا، وَبِالْأَنْسَابِ",
+                "١٥١- وَالْمُتَشَابِهِ، وما قَدِ ائْتَلَفْ ✾ خطًّا، وَلَكِنْ لَفْظُهُ قَدِ اخْتَلَفْ",
+                "١٥٢- كَذَاكَ مَا لَفْظًا وَخَطًّا يَتَّفِقْ ✾ لَكِنْ مُسَمَّيَاتُهُ قَدْ تَفْتَرِقْ",
+                "١٥٣- وَلْتَعْرِفَنْ عَنْ كُلِّ رَاوٍ بَلْدَتَهُ ✾ كذا شُيُوخَهُ، كَذَا طَبَقَتَهُ",
+                "١٥٤- كَذَا تَلَامِذَتَهُ، وَحَالَهُ ✾ تَعْدِيلًا أَوْ تَجْرِيحًا أَوْ جَهَالَهْ",
+                "١٥٥- وَسَامِعُ الْحَدِيثِ بِاقْتِصَارِ ✾ عَنْ فَهْمِهِ كَمَثَلِ الْحِمَارِ",
+                "١٥٦- فَلْتَتَعَرَّفْ ضَعْفَهُ، وَصِحَّتَهُ ✾ وَفِقْهَهُ، وَنَحْوَهُ، وَلُغَتَهْ",
+                "١٥٧- ومَا بِهِ مِنْ مُشْكِلٍ، وَأَسْمَا ✾ رِجَالِهِ، وَمَا حَوَاهُ عِلْمًا",
+                "١٥٨- وَاعْرِفْ مَرَامِي الْعُلَمَا مِنْ كُتُبِهِمْ ✾ وَشَرْطَ كُلِّ وَاحِدٍ، فَهُوَ مُهِمّْ",
+                "١٥٩- وَشَرْطَهُ فِي الْجَرْحِ وَالتَّعْدِيلِ ✾ كَذَاكَ فِي التَّصْحِيحِ وَالتَّعْلِيلِ",
+                "١٦٠- وَالْمُتَشَدِّدَ، وَمَنْ تَسَاهَلَا ✾ in هَذِهِ الْأَبْوَابِ، وَالْمُعْتَدِلَا",
+                "١٦١- وَكُلُّهَا مَبْسُوطَةٌ مَعْلُومَهْ ✾ هَذَا تَمَامُ هَذِهِ الْمَنْظُومَة",
+                "١٦٢- فَأَحْمَدُ اللهَ عَلَى انْتِهَائِي ✾ كَمَا حَمِدْتُ اللهَ فِي ابْتِدَائِي",
+                "١٦٣- وَأَفْضَلُ الصَّلَاةِ وَالسَّلَامِ ✾ عَلَى النَّبِيِّ صَفْوَةِ الْأَنَامِ",
+                "١٦٤- وَآلِهِ، وصَحْبِهِ، والتَّابِعِينَ ✾ وَالْعُلَمَاءِ، وَعُمُومِ الْمُسْلِمِينَ"
+            ]
+        }
+
+        const sectionOrder = [
+            'مقدمة الناظم',
+            'مُقدِّمَةٌ',
+            'مَبَادِئُ عِلْمِ الْحَدِيثِ',
+            'السَّنَدُ وَأَنْوَاعُهُ',
+            'الْمَتْنُ وَأَنْوَاعُهُ',
+            'الْمُتَوَاتِرُ وَالْأَحَادُ',
+            'الْمَقْبُولُ وَالْمَرْدُودُ مِنَ الْأَحَادِ',
+            'أَقْسَامُ السَّقْطِ مِنَ الْإِسْنَادِ',
+            'الطَّعْنُ وَأَنْوَاعُهُ',
+            'الطَّعْنُ فِي الرَّاوِي',
+            'الطَّعْنُ فِي الْمَرْوِيِّ',
+            'خَاتِمَةٌ'
+        ];
+
+        let currentVerseIndex = 0;
+        let currentSection = '';
+        let currentVerses = [];
+        let currentRandomSection = '';
+        let randomStartIndex = 0;
+
+        function showMainMenu() {
+            document.getElementById("initial-main-menu").classList.add("hidden");
+            document.getElementById("main-menu").classList.remove("hidden");
+        }
+
+
+
+
+        function scrollToBottom(containerId) {
+            const container = document.getElementById(containerId);
+            const lastVerse = container.lastElementChild;
+            if (lastVerse) {
+                lastVerse.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+
+        function showRandomQuestion() {
+            // Reset the verse display
+            document.getElementById("random-verse").innerHTML = '';
+            
+            // Select a random section and starting verse
+            const sectionKeys = Object.keys(poemSections);
+            currentRandomSection = sectionKeys[Math.floor(Math.random() * sectionKeys.length)];
+            currentVerses = poemSections[currentRandomSection];
+            randomStartIndex = Math.floor(Math.random() * currentVerses.length);
+            currentVerseIndex = randomStartIndex;
+
+            // Show the screens
+            document.getElementById("initial-main-menu").classList.add("hidden");
+            document.getElementById("main-menu").classList.add("hidden");
+            document.getElementById("random-verse-screen").classList.remove("hidden");
+
+            // Reset and enable the next verse button
+            const nextRandomVerseBtn = document.getElementById("next-random-verse-btn");
+            nextRandomVerseBtn.disabled = false;
+            nextRandomVerseBtn.style.backgroundColor = "#2ecc71";
+            nextRandomVerseBtn.innerText = "أظهر البيت التالي";
+
+            // Show the section title first
+            const randomVerseDiv = document.getElementById("random-verse");
+            const separatorDiv = document.createElement('div');
+            separatorDiv.className = 'section-separator';
+            separatorDiv.textContent = currentRandomSection;
+            randomVerseDiv.appendChild(separatorDiv);
+
+            // Show the first verse
+            showNextRandomVerse();
+        }
+
+        let shouldShowNextTitle = false;
+
+        function showNextRandomVerse() {
+            const randomVerseDiv = document.getElementById("random-verse");
+            const nextRandomVerseBtn = document.getElementById("next-random-verse-btn");
+
+            // If we've reached the end of the current section
+            if (currentVerseIndex >= currentVerses.length) {
+                // Find the next section
+                const currentSectionIndex = sectionOrder.indexOf(currentRandomSection);
+                
+                // If we're at the very last section of the poem
+                if (currentSectionIndex >= sectionOrder.length - 1) {
+                    nextRandomVerseBtn.disabled = true;
+                    nextRandomVerseBtn.style.backgroundColor = "#95a5a6";
+                    nextRandomVerseBtn.innerText = "تم بحمد الله";
+                    return;
+                }
+                
+                // If we need to show the next title
+                if (!shouldShowNextTitle) {
+                    // Move to the next section
+                    currentRandomSection = sectionOrder[currentSectionIndex + 1];
+                    currentVerses = poemSections[currentRandomSection];
+                    currentVerseIndex = 0;
+                    
+                    // Add the section title
+                    const separatorDiv = document.createElement('div');
+                    separatorDiv.className = 'section-separator';
+                    separatorDiv.textContent = currentRandomSection;
+                    randomVerseDiv.appendChild(separatorDiv);
+                    
+                    // Set flag to show verse on next click
+                    shouldShowNextTitle = true;
+                    
+                    // Add scroll to bottom after adding new title
+                    scrollToBottom("random-verse");
+                    return;
+                }
+                
+                // Reset the flag
+                shouldShowNextTitle = false;
+            }
+
+            // Only create and append verse div if we have actual content
+            if (currentVerseIndex < currentVerses.length) {
+                const verseDiv = document.createElement('div');
+                verseDiv.className = 'verse';
+                verseDiv.textContent = currentVerses[currentVerseIndex];
+                randomVerseDiv.appendChild(verseDiv);
+                currentVerseIndex++;
+                
+                // Add scroll to bottom after adding new verse
+                scrollToBottom("random-verse");
+            }
+        }
+
+
+
+
+        function startSection(section) {
+            currentSection = section;
+            currentVerses = poemSections[section];
+
+            document.getElementById("main-menu").classList.add("hidden");
+            document.getElementById("poem-screen").classList.remove("hidden");
+
+            document.getElementById("section-title").textContent = section;
+
+            currentVerseIndex = 0;
+            document.getElementById("poem").innerHTML = '';
+
+            const repeatBtn = document.getElementById("repeat-section-btn");
+            repeatBtn.classList.add("hidden");
+
+            const nextVerseBtn = document.getElementById("next-verse-btn");
+            nextVerseBtn.innerText = "أظهر البيت التالي";
+            nextVerseBtn.disabled = false;
+            nextVerseBtn.style.backgroundColor = "#2ecc71";
+            nextVerseBtn.onclick = showNextVerse;
+
+            // --- Add navigation buttons if not already present ---
+            let navContainer = document.getElementById("bab-nav-container");
+            if (!navContainer) {
+                navContainer = document.createElement("div");
+                navContainer.id = "bab-nav-container";
+                navContainer.style.display = "flex";
+                navContainer.style.justifyContent = "center";
+                navContainer.style.gap = "10px";
+                navContainer.style.marginTop = "20px";
+
+                // Previous button
+                const prevBtn = document.createElement("button");
+                prevBtn.id = "prev-bab-btn";
+                prevBtn.innerText = "الباب السابق";
+                prevBtn.style.backgroundColor = "#3498db";
+                prevBtn.style.color = "#fff";
+                prevBtn.style.padding = "10px 20px";
+                prevBtn.style.border = "none";
+                prevBtn.style.borderRadius = "5px";
+                prevBtn.style.fontSize = "16px";
+                prevBtn.style.cursor = "pointer";
+                prevBtn.onclick = () => {
+                    const idx = sectionOrder.indexOf(currentSection);
+                    if (idx > 0) startSection(sectionOrder[idx - 1]);
+                };
+                navContainer.appendChild(prevBtn);
+
+                // Next button
+                const nextBabBtn = document.createElement("button");
+                nextBabBtn.id = "next-bab-btn";
+                nextBabBtn.innerText = "الباب التالي";
+                nextBabBtn.style.backgroundColor = "#3498db";
+                nextBabBtn.style.color = "#fff";
+                nextBabBtn.style.padding = "10px 20px";
+                nextBabBtn.style.border = "none";
+                nextBabBtn.style.borderRadius = "5px";
+                nextBabBtn.style.fontSize = "16px";
+                nextBabBtn.style.cursor = "pointer";
+                nextBabBtn.onclick = () => {
+                    const idx = sectionOrder.indexOf(currentSection);
+                    if (idx < sectionOrder.length - 1) startSection(sectionOrder[idx + 1]);
+                };
+                navContainer.appendChild(nextBabBtn);
+
+                // Insert after the section title
+                const sectionTitleElem = document.getElementById("section-title");
+                sectionTitleElem.parentNode.insertBefore(navContainer, sectionTitleElem.nextSibling);
+            }
+
+            // Enable/disable nav buttons as appropriate and set color/cursor
+            const idx = sectionOrder.indexOf(currentSection);
+            const prevBtn = document.getElementById("prev-bab-btn");
+            const nextBabBtn = document.getElementById("next-bab-btn");
+            if (prevBtn) {
+                prevBtn.disabled = idx === 0;
+                if (idx === 0) {
+                    prevBtn.style.backgroundColor = "#95a5a6";
+                    prevBtn.style.cursor = "not-allowed";
+                } else {
+                    prevBtn.style.backgroundColor = "#3498db";
+                    prevBtn.style.cursor = "pointer";
+                }
+            }
+            if (nextBabBtn) {
+                nextBabBtn.disabled = idx === sectionOrder.length - 1;
+                if (idx === sectionOrder.length - 1) {
+                    nextBabBtn.style.backgroundColor = "#95a5a6";
+                    nextBabBtn.style.cursor = "not-allowed";
+                } else {
+                    nextBabBtn.style.backgroundColor = "#3498db";
+                    nextBabBtn.style.cursor = "pointer";
+                }
+            }
+
+            showNextVerse();
+        }
+
+
+
+        function showNextVerse() {
+            const poemDiv = document.getElementById("poem");
+            const nextVerseBtn = document.getElementById("next-verse-btn");
+            const repeatBtn = document.getElementById("repeat-section-btn");
+
+            if (currentVerseIndex < currentVerses.length) {
+                const verseDiv = document.createElement('div');
+                verseDiv.className = 'verse';
+                verseDiv.textContent = currentVerses[currentVerseIndex];
+                poemDiv.appendChild(verseDiv);
+                currentVerseIndex++;
+                
+                // Add scroll to bottom
+                scrollToBottom("poem");
+            }
+
+            if (currentVerseIndex === currentVerses.length) {
+                const currentSectionIndex = sectionOrder.indexOf(currentSection);
+
+                repeatBtn.classList.remove("hidden");
+
+                if (currentSectionIndex < sectionOrder.length - 1) {
+                    nextVerseBtn.innerText = "ابدأ في الباب التالي";
+                    nextVerseBtn.style.backgroundColor = "#ffd700";
+                    nextVerseBtn.onclick = () => startSection(sectionOrder[currentSectionIndex + 1]);
+                } else {
+                    nextVerseBtn.innerText = "تم بحمد الله";
+                    nextVerseBtn.disabled = true;
+                    nextVerseBtn.style.backgroundColor = "#95a5a6";
+                }
+            }
+
+            const totalSections = sectionOrder.length;
+            const currentSectionIndex = sectionOrder.indexOf(currentSection);
+            const progress = document.getElementById("progress");
+            if (progress) {
+                const percentage = Math.round(((currentSectionIndex + 1) / totalSections) * 100);
+                progress.textContent = `${currentSectionIndex + 1} / ${totalSections} (${percentage}%)`;
+            }
+
+            // Update nav buttons state and style
+            const idx = sectionOrder.indexOf(currentSection);
+            const prevBtn = document.getElementById("prev-bab-btn");
+            const nextBabBtn = document.getElementById("next-bab-btn");
+            if (prevBtn) {
+                prevBtn.disabled = idx === 0;
+                if (idx === 0) {
+                    prevBtn.style.backgroundColor = "#95a5a6";
+                    prevBtn.style.cursor = "not-allowed";
+                } else {
+                    prevBtn.style.backgroundColor = "#3498db";
+                    prevBtn.style.cursor = "pointer";
+                }
+            }
+            if (nextBabBtn) {
+                nextBabBtn.disabled = idx === sectionOrder.length - 1;
+                if (idx === sectionOrder.length - 1) {
+                    nextBabBtn.style.backgroundColor = "#95a5a6";
+                    nextBabBtn.style.cursor = "not-allowed";
+                } else {
+                    nextBabBtn.style.backgroundColor = "#3498db";
+                    nextBabBtn.style.cursor = "pointer";
+                }
+            }
+        }
+
+        function repeatSection() {
+            currentVerseIndex = 0;
+            document.getElementById("poem").innerHTML = '';
+
+            const repeatBtn = document.getElementById("repeat-section-btn");
+            repeatBtn.classList.add("hidden");
+
+            const nextVerseBtn = document.getElementById("next-verse-btn");
+            nextVerseBtn.innerText = "أظهر البيت التالي";
+            nextVerseBtn.disabled = false;
+            nextVerseBtn.style.backgroundColor = "#2ecc71";
+            nextVerseBtn.onclick = showNextVerse;
+
+            showNextVerse();
+        }
+
+        function goBack() {
+            document.getElementById("poem-screen").classList.add("hidden");
+            document.getElementById("random-verse-screen").classList.add("hidden");
+            document.getElementById("initial-main-menu").classList.remove("hidden");
+            document.getElementById("main-menu").classList.add("hidden");
+
+
+            currentVerseIndex = 0;
+            currentSection = '';
+            document.getElementById("poem").innerHTML = '';
+            document.getElementById("random-verse").innerHTML = '';
+
+            const nextVerseBtn = document.getElementById("next-verse-btn");
+            nextVerseBtn.innerText = "أظهر البيت التالي";
+            nextVerseBtn.disabled = false;
+            nextVerseBtn.style.backgroundColor = "#2ecc71";
+            nextVerseBtn.onclick = showNextVerse;
+
+            const repeatBtn = document.getElementById("repeat-section-btn");
+            repeatBtn.classList.add("hidden");
+
+            // Hide nav buttons when leaving poem screen
+            const navContainer = document.getElementById("bab-nav-container");
+            if (navContainer) navContainer.style.display = "none";
+        }
+
+        // When entering poem screen, always show nav buttons
+        document.addEventListener('DOMContentLoaded', function() {
+            const poemScreen = document.getElementById("poem-screen");
+            if (poemScreen) {
+                poemScreen.addEventListener('transitionend', function() {
+                    const navContainer = document.getElementById("bab-nav-container");
+                    if (navContainer && !poemScreen.classList.contains("hidden")) {
+                        navContainer.style.display = "flex";
+                    }
+                });
+            }
+        });
+
+        document.addEventListener('keydown', function(event) {
+            if (event.code === 'Space' && event.target.tagName !== 'INPUT' && event.target.tagName !== 'TEXTAREA') {
+                event.preventDefault();
+
+                // Check which screen is visible and click the appropriate button
+                if (!document.getElementById("poem-screen").classList.contains('hidden')) {
+                    const nextVerseBtn = document.getElementById("next-verse-btn");
+                    if (!nextVerseBtn.classList.contains('hidden') && !nextVerseBtn.disabled) {
+                        nextVerseBtn.click();
+                    }
+                } else if (!document.getElementById("random-verse-screen").classList.contains('hidden')) {
+                    const nextRandomVerseBtn = document.getElementById("next-random-verse-btn");
+                    if (!nextRandomVerseBtn.disabled) {
+                        nextRandomVerseBtn.click();
+                    }
+                }
+            }
+        });
+        // script.js content ends here
+    </script>
+</body>
+</html>
